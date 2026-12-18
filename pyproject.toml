@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hpdisplay"
+version = "0.1.0"
+description = "Interactive event display and analysis tools for the Haverah Park experiment."
+readme = "README.md"
+requires-python = ">=3.11"
+
+authors = [
+    {name = "Quentin Luce"}
+]
+
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "psutil",
+    "iminuit",
+]
+
+classifiers = [
+    "Development Status :: 1 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hpdisplay = [
+    "gui/image/*.png",
+    "gui/image/*.jpg",
+    "data/*.dat",
+]
+
+[project.optional-dependencies]
+docs = [
+    "sphinx",
+    "sphinx-rtd-theme",
+]
